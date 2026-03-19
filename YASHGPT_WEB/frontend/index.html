@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YashGPT — Engineering Tutor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">YashGPT</span>
+      </div>
+      <div class="sidebar-label">Engineering Tutor</div>
+
+      <nav class="sidebar-actions">
+        <button class="action-btn" id="newChatBtn" title="New Chat">
+          <span class="btn-icon">＋</span>
+          <span>New Chat</span>
+        </button>
+        <button class="action-btn" id="darkModeBtn" title="Toggle Theme">
+          <span class="btn-icon" id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <button class="action-btn" id="clearBtn" title="Clear Chat">
+          <span class="btn-icon">🗑</span>
+          <span>Clear</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="creator-card">
+          <div class="creator-avatar">YBV</div>
+          <div class="creator-info">
+            <div class="creator-name">Yashas B.V.</div>
+            <div class="creator-role">ECE @ UT Austin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="status-dot"></div>
+          <span class="model-label">llama-3.3-70b · Groq</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge">Engineering Tutor</span>
+          <span class="badge">Code Execution</span>
+          <span class="badge">Math Rendering</span>
+        </div>
+      </header>
+
+      <!-- Chat area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Welcome -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">🎓</div>
+          <h1 class="welcome-title">Hey, I'm YashGPT</h1>
+          <p class="welcome-sub">Your engineering tutor. Ask me anything — circuits, code, math, systems.</p>
+          <div class="starter-grid">
+            <button class="starter" onclick="useStarter(this)">Explain Fourier Transform intuitively</button>
+            <button class="starter" onclick="useStarter(this)">Write a binary search in Python</button>
+            <button class="starter" onclick="useStarter(this)">Derive the quadratic formula</button>
+            <button class="starter" onclick="useStarter(this)">What is a MOSFET and how does it work?</button>
+          </div>
+        </div>
+
+        <div id="messages"></div>
+        <div class="typing-indicator hidden" id="typingIndicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Image preview -->
+      <div class="image-preview-bar hidden" id="imagePreviewBar">
+        <img id="imagePreviewThumb" src="" alt="preview"/>
+        <span id="imagePreviewName">image.png</span>
+        <button onclick="removeImage()" class="remove-img-btn">✕</button>
+      </div>
+
+      <!-- Input -->
+      <div class="input-area">
+        <div class="input-box">
+          <button class="input-action" id="imageBtn" title="Upload Image" onclick="document.getElementById('imageInput').click()">
+            📎
+          </button>
+          <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
+          <textarea
+            id="messageInput"
+            class="message-input"
+            placeholder="Ask me anything engineering..."
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">Paste images with Ctrl/Cmd+V · Enter to send · Shift+Enter for newline</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
